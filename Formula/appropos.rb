@@ -2,22 +2,21 @@ class Appropos < Formula
   desc "Checks which installed apps have updates"
   homepage "https://github.com/jozefdransfield/appropos-cli"
 
-  # Releases up to 0.2.3 name their files apropos-cli-macos-*; later ones use appropos-macos-*.
   if Hardware::CPU.arm?
-    url "https://github.com/jozefdransfield/appropos-cli/releases/download/v0.2.3/apropos-cli-macos-aarch64"
-    sha256 "3150631773d9c1d758e395f9c63b6c4d866fc7aad6af53e37bc10db5bbf71eb2"
+    url "https://github.com/jozefdransfield/appropos-cli/releases/download/v0.2.4/appropos-macos-aarch64"
+    sha256 "d015195a1031b73f03326dbc26b5c55137bb320330581cbad0d9607d5e653676"
   else
-    url "https://github.com/jozefdransfield/appropos-cli/releases/download/v0.2.3/apropos-cli-macos-x86_64"
-    sha256 "6db6688aa9dc664a69d9ecd683c5306ecac4abc4d9bb8847fbf484f3b63ea58d"
+    url "https://github.com/jozefdransfield/appropos-cli/releases/download/v0.2.4/appropos-macos-x86_64"
+    sha256 "5124eeaa7faf655c02e92ce3bc22add2831d2fa0e395625c097a1fc16802f3cd"
   end
 
   depends_on :macos
 
   def install
-    bin.install Dir["*-macos-*"].first => "appropos"
+    bin.install Dir["appropos-macos-*"].first => "appropos"
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/appropos --version")
+    assert_match "appropos #{version}", shell_output("#{bin}/appropos --version")
   end
 end
