@@ -3,11 +3,11 @@ class Appropos < Formula
   homepage "https://github.com/jozefdransfield/appropos-cli"
 
   if Hardware::CPU.arm?
-    url "https://github.com/jozefdransfield/appropos-cli/releases/download/v0.2.4/appropos-macos-aarch64"
-    sha256 "d015195a1031b73f03326dbc26b5c55137bb320330581cbad0d9607d5e653676"
+    url "https://github.com/jozefdransfield/appropos-cli/releases/download/v0.2.5/appropos-macos-aarch64"
+    sha256 "50b648ffa5e861a2843e5c03eaf93697d28afdedaef03105c2e7be728d550d3c"
   else
-    url "https://github.com/jozefdransfield/appropos-cli/releases/download/v0.2.4/appropos-macos-x86_64"
-    sha256 "5124eeaa7faf655c02e92ce3bc22add2831d2fa0e395625c097a1fc16802f3cd"
+    url "https://github.com/jozefdransfield/appropos-cli/releases/download/v0.2.5/appropos-macos-x86_64"
+    sha256 "58b013b02eb9038969dc3011080f10d9d8fa00370d4056ebb9eb1d1f2c133ccc"
   end
 
   depends_on :macos
